@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Boxer MicroVM</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: #0d1117; color: #e6edf3; padding: 1.5rem;
+    }
+    .card {
+      max-width: 640px; width: 100%; background: #161b22;
+      border: 1px solid #30363d; border-radius: 12px; padding: 2rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    h1 { margin: 0 0 0.5rem; font-size: 1.6rem; color: #58a6ff; }
+    p.sub { margin: 0 0 1.5rem; color: #8b949e; }
+    .badge {
+      display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px;
+      background: #1f6feb33; color: #79c0ff; font-size: 0.8rem; margin-bottom: 1rem;
+    }
+    pre {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 1rem; overflow-x: auto; font-size: 0.9rem; line-height: 1.5;
+    }
+    button {
+      background: #238636; color: #fff; border: none; border-radius: 6px;
+      padding: 0.5rem 1rem; font-weight: 600; cursor: pointer;
+    }
+    button:hover { background: #2ea043; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Linux /dev/kvm + VirtIO-Net</span>
+    <h1>Hello from Boxer MicroVM</h1>
+    <p class="sub">Served live from an ext4 rootfs built and booted by Boxer's custom Rust KVM hypervisor on port 8080.</p>
+
+    <h3>Build Metadata (<code>/build-meta.json</code>)</h3>
+    <pre id="build">Loading...</pre>
+
+    <h3>Live Guest Info (<code>/cgi-bin/info</code>)</h3>
+    <pre id="live">Loading...</pre>
+
+    <button onclick="refresh()">Refresh Live Stats</button>
+  </main>
+
+  <script>
+    async function refresh() {
+      try {
+        const [b, l] = await Promise.all([
+          fetch('/build-meta.json').then(r => r.json()),
+          fetch('/cgi-bin/info').then(r => r.json()),
+        ]);
+        document.getElementById('build').textContent = JSON.stringify(b, null, 2);
+        document.getElementById('live').textContent = JSON.stringify(l, null, 2);
+      } catch (err) {
+        document.getElementById('live').textContent = 'Error: ' + err;
+      }
+    }
+    refresh();
+  </script>
+</body>
+</html>

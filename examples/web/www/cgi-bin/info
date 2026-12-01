@@ -1,0 +1,7 @@
+#!/bin/sh
+printf "Content-Type: application/json\r\n\r\n"
+UPTIME="$(cut -d' ' -f1 /proc/uptime)"
+MEM_TOTAL="$(awk '/MemTotal/ {print $2 " " $3}' /proc/meminfo)"
+MEM_AVAIL="$(awk '/MemAvailable/ {print $2 " " $3}' /proc/meminfo)"
+printf '{"kernel":"%s","uptime_sec":%s,"mem_total":"%s","mem_available":"%s","time_utc":"%s"}\n' \
+  "$(uname -sr)" "${UPTIME}" "${MEM_TOTAL}" "${MEM_AVAIL}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
