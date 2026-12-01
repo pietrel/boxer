@@ -1,0 +1,11 @@
+[package]
+name = "boxer-dockerfile"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+boxer-protocol.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
