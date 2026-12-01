@@ -1,0 +1,44 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/protocol",
+    "crates/vmm",
+    "crates/dockerfile",
+    "crates/image",
+    "crates/guest-init",
+    "crates/cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+flate2 = "1.0"
+glob = "0.3"
+kvm-bindings = { version = "0.14", features = ["fam-wrappers"] }
+kvm-ioctls = "0.25"
+libc = "0.2"
+linux-loader = { version = "0.14", features = ["elf"] }
+oci-client = { version = "0.18", default-features = false, features = ["rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tar = "0.4"
+tempfile = "3.14"
+thiserror = "2.0"
+tokio = { version = "1.43", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+virtio-queue = "0.18"
+vm-memory = { version = "0.18", features = ["backend-mmap", "backend-atomic"] }
+vm-superio = "0.8"
+vmm-sys-util = "0.15"
+
+boxer-protocol = { path = "crates/protocol" }
+boxer-vmm = { path = "crates/vmm" }
+boxer-dockerfile = { path = "crates/dockerfile" }
+boxer-image = { path = "crates/image" }

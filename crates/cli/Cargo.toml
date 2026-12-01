@@ -1,0 +1,29 @@
+[package]
+name = "boxer-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "boxer"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+boxer-dockerfile.workspace = true
+boxer-image.workspace = true
+boxer-protocol.workspace = true
+boxer-vmm.workspace = true
+clap.workspace = true
+flate2.workspace = true
+glob.workspace = true
+libc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+vmm-sys-util.workspace = true
+
+[build-dependencies]
+flate2.workspace = true
