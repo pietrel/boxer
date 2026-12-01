@@ -1,0 +1,17 @@
+[package]
+name = "boxer-image"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+boxer-protocol.workspace = true
+flate2.workspace = true
+oci-client.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tar.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+tracing.workspace = true
