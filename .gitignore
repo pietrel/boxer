@@ -1,0 +1,6 @@
+/target
+/vmlinux
+*.ext4
+/rootfs.json
+/web.json
+.idea/
