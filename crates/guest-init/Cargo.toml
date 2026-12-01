@@ -1,0 +1,13 @@
+[package]
+name = "boxer-guest-init"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "boxer-init"
+path = "src/main.rs"
+
+[dependencies]
+boxer-protocol.workspace = true
+libc.workspace = true
+serde_json.workspace = true
